@@ -1,103 +1,110 @@
-# WR-GMML 논문 실험 코드
+# WR-GMML: Experiment Code
 
-논문에 필요한 실험 세 가지의 코드, 데이터, 표, 그림입니다.
+This repository contains the code, data, tables, and figures for the following experiments in the thesis.
 
-1. 합성 데이터 + Global GMML
-2. 합성 데이터 + Local GMML (그림은 MDS)
-3. 벤치마크 데이터 + Global GMML
+1. Global GMML on synthetic data
+2. Local GMML on synthetic data (visualized with MDS)
+3. Global GMML on benchmark data
 
-## 실행 방법
+In the code, "Global GMML" is the WR-GMML method with a single matrix, and "Local WR-GMML" is the method called Local GMML in the thesis.
 
-MATLAB에서 파일을 열고 **실행(F5)** 을 누르면 됩니다. 경로는 코드가 알아서 찾습니다.
-코드 일부만 선택해서 실행하면 경로를 찾지 못하니 파일 전체를 실행하세요.
+## Requirements
 
-필요한 것: 이전 그림 코드를 실행하던 MATLAB 버전, Statistics and Machine Learning Toolbox.
-Parallel Computing Toolbox가 있으면 Local 실험이 더 빠릅니다.
+- MATLAB R2025a or later (`draw_points.m` uses the `Padding` option of `exportgraphics`)
+- Statistics and Machine Learning Toolbox
+- Parallel Computing Toolbox (optional; speeds up the Local GMML experiments)
 
-| 실험 | 실행 파일 | 하는 일 | 결과 (`results/` 안) |
+## How to run
+
+Open a script in MATLAB and press **Run (F5)**. The scripts find the project folder automatically. Run the whole file, because the paths are not found when only a selected part is run.
+
+| Experiment | Script | Purpose | Output (in `results/`) |
 |---|---|---|---|
-| 합성 Global | `Synthetic_Global/run_synthetic_global.m` | 다섯 방법의 정확도 | `tables/synthetic_global_results.csv` |
-| | `Synthetic_Global/plot_synthetic_original.m` | 원본 데이터 그림 | `figures/Synthetic/*_original*.png` |
-| | `Synthetic_Global/plot_synthetic_global.m` | Global GMML 변환 그림 | `figures/Synthetic/*_global_wr_gmml*.png` |
-| 합성 Local | `Synthetic_Local/run_synthetic_local.m` | 설정 24개의 정확도 (실험 360개) | `tables/synthetic_local_*.csv` |
-| | `Synthetic_Local/plot_synthetic_local_mds.m` | **Local GMML의 MDS 그림** | `figures/Synthetic/*_local_wr_gmml_mds*.png` |
-| | `Synthetic_Local/plot_synthetic_comparison.m` | Global, Local 오차 비교 막대그래프 | `figures/Synthetic/synthetic_comparison.png` |
-| 벤치마크 Global | `Benchmark_Global/run_benchmark_global.m` | 다섯 방법의 정확도와 t | `tables/benchmark_global_results.csv` |
-| | `Benchmark_Global/plot_benchmark_comparison.m` | 오차 비교 막대그래프 | `figures/Benchmark/benchmark_comparison.png` |
-| | `Benchmark_Global/plot_benchmark_pca.m` | 변환 전후의 PCA 그림 | `figures/Benchmark/*_four_methods.png` |
+| Synthetic, Global | `Synthetic_Global/run_synthetic_global.m` | Accuracy of five methods | `tables/synthetic_global_results.csv` |
+| | `Synthetic_Global/plot_synthetic_original.m` | Plots of the original data | `figures/Synthetic/*_original*.png` |
+| | `Synthetic_Global/plot_synthetic_global.m` | Data transformed by Global GMML | `figures/Synthetic/*_global_wr_gmml*.png` |
+| Synthetic, Local | `Synthetic_Local/run_synthetic_local.m` | Accuracy of 24 settings (360 runs) | `tables/synthetic_local_*.csv` |
+| | `Synthetic_Local/plot_synthetic_local_mds.m` | MDS plots of the Local GMML distances | `figures/Synthetic/*_local_wr_gmml_mds*.png` |
+| | `Synthetic_Local/plot_synthetic_comparison.m` | Bar chart of the errors of all methods | `figures/Synthetic/synthetic_comparison.png` |
+| Benchmark, Global | `Benchmark_Global/run_benchmark_global.m` | Accuracy of five methods and the selected t | `tables/benchmark_global_results.csv` |
+| | `Benchmark_Global/plot_benchmark_comparison.m` | Bar chart of the errors | `figures/Benchmark/benchmark_comparison.png` |
+| | `Benchmark_Global/plot_benchmark_pca.m` | PCA plots before and after the transformation (Split 1) | `figures/Benchmark/*_four_methods.png` |
 
-`run_`은 실험해서 표를 만들고, `plot_`은 그림을 만듭니다. 표와 그림이 이미 들어 있으므로
-`plot_`만 따로 실행해도 됩니다. 다시 실행하면 같은 이름의 파일을 덮어씁니다.
+Scripts starting with `run_` run the experiments and save tables. Scripts starting with `plot_` save figures. The tables are already included, so the `plot_` scripts can be run on their own. Running a script again overwrites the files with the same names.
 
-## 폴더
+## Folders
 
 ```text
-Synthetic_Global/   합성 Global GMML 실행 파일
-Synthetic_Local/    합성 Local GMML 실행 파일
-Benchmark_Global/   벤치마크 Global GMML 실행 파일
-functions/          실행 파일이 함께 쓰는 함수
-  geodesic/         Local GMML의 측지 거리 계산
-data/               훈련·테스트 데이터 (split 3개씩)
-results/tables/     표 (CSV)
-results/figures/    그림 (PNG)
-results/mds/        이전 코드로 구한 MDS용 측지 거리 (MAT, 지금 코드는 쓰지 않음)
+Synthetic_Global/   Global GMML on synthetic data
+Synthetic_Local/    Local GMML on synthetic data
+Benchmark_Global/   Global GMML on benchmark data
+functions/          Shared functions
+  geodesic/         Geodesic distances for Local GMML
+data/Synthetic/     Synthetic data (three splits each) and make_synthetic_data.m
+data/Benchmark/     Benchmark data (three splits each) and make_benchmark_splits.m
+results/tables/     Tables (CSV)
+results/figures/    Figures (PNG)
+results/mds/        Geodesic distances from an earlier version of the code
+                    (MAT; not used by the current code)
 ```
 
-모든 코드의 맨 위에 Input과 Output이 적혀 있습니다.
+The split files are already included. Running a `make_` script overwrites them.
 
-## 코드 읽는 순서
+## Reading the code
 
 **Global GMML**
 
-1. `run_synthetic_global.m` : 설정과 전체 흐름
-2. `compare_global_methods.m` : 다섯 방법을 한 split에서 비교
-3. `choose_t.m` : 교차검증으로 t 선택 (WR-GMML)
-4. `fit_gmml.m` : 쌍을 뽑아 S, D를 만들고 A = S⁻¹ #ₜ D 계산
-5. `knn_predict.m` : A^(1/2)로 변환한 뒤 5-NN 분류
+1. `run_synthetic_global.m`: settings and overall procedure
+2. `compare_global_methods.m`: compares five methods on one split
+3. `choose_t.m`: selects t by cross-validation (WR-GMML)
+4. `fit_gmml.m`: samples pairs, forms S and D, and computes A = S^(-1) #_t D
+5. `matrix_geodesic.m`: computes the point at t on the geodesic between two matrices
+6. `knn_predict.m`: transforms the data by A^(1/2) and applies 5-NN
 
 **Local GMML**
 
-1. `run_synthetic_local.m` : 설정과 전체 흐름
-2. `fit_local_gmml.m` : k-means로 지역을 나누고 지역마다 WR-GMML 학습
-3. `metric_tensor.m` : 지역 행렬을 가중 평균해 위치별 거리 행렬 M(x) 계산
-4. `compute_geodesic.m` : 두 점 사이의 측지 거리 계산
-5. `plot_synthetic_local_mds.m` : 모든 점 사이의 측지 거리를 MDS로 표현
+1. `run_synthetic_local.m`: settings and overall procedure
+2. `fit_local_gmml.m`: finds centers by k-means and learns a WR-GMML matrix near each center
+3. `metric_tensor.m`: computes the position-dependent matrix M(x) as a weighted average of the local matrices
+4. `geodesic_equation.m`: the geodesic differential equation
+5. `compute_geodesic.m`: computes the geodesic distance between two points
+6. `plot_synthetic_local_mds.m`: visualizes the pairwise geodesic distances with MDS
 
-## 방법과 설정
+## Methods and settings
 
-| 방법 | t | 정규화 |
+| Method | t | Regularization |
 |---|---|---|
-| Basic-GMML | 0.5 | 없음 |
-| R-GMML | 0.5 | S나 D의 역행렬이 불안정할 때 mu * I를 더함 |
-| WR-GMML | 5-fold 교차검증으로 선택 | R-GMML과 같음 |
-| Euclidean | 없음 (A = I) | 없음 |
-| Logistic Regression | 없음 | ridge |
+| Basic-GMML | 0.5 | None |
+| R-GMML | 0.5 | Adds mu * I to S and D if either has a reciprocal condition number below 1e-9 |
+| WR-GMML | Selected by 5-fold cross-validation on the training data | Same as R-GMML |
+| Euclidean | None (A = I) | None |
+| Logistic Regression | None | Ridge |
 
-| 설정 | 합성 | 벤치마크 |
+| Setting | Synthetic | Benchmark |
 |---|---|---|
-| 뽑는 쌍의 수 (c = 클래스 수) | 1000 c(c-1) | 40 c(c-1) |
-| mu | 0.000001 | 0.1 |
-| k-NN의 k | 5 | 5 |
+| Number of sampled pairs (c = number of classes) | 1000 c(c-1) | 40 c(c-1) |
+| mu | 1e-6 | 0.1 |
+| k in k-NN | 5 | 5 |
 
-Local GMML은 K = 3, 5, 7, lambda = 0.5, 1, 2, 4, 시작 지역 크기 = 20, 30을 모두 조합합니다.
+To select t, a coarse grid (0.1, 0.3, ..., 0.9) is searched first, followed by a finer grid with step 0.02 around the best value. If several values have the same accuracy, the smallest one is chosen at each stage.
 
-## 표를 읽을 때 알아둘 점
+Local GMML uses all combinations of K = 3, 5, 7, lambda = 0.5, 1, 2, 4, and initial local sample size = 20, 30. The local sample grows by 10 points at a time until it contains at least 10 points from each class.
 
-- `synthetic_local_best.csv`와 비교 막대그래프의 Local 정확도는 split마다 **테스트 정확도가 가장
-  높은 설정**을 고른 값입니다. Global은 훈련 데이터만으로 t를 골랐으므로 Local이 유리한
-  비교입니다. 설정 하나를 고정한 평균은 `synthetic_local_summary.csv`에 있습니다.
-- `FailureCount`는 측지선 계산이 수렴하지 않아 직선의 길이를 대신 쓴 쌍의 수입니다. 저장된 값은
-  이전 코드의 것입니다. 이전 코드는 멀리 있는 점의 계산을 건너뛰었고 지금은 모든 쌍을 계산하므로,
-  다시 실행하면 이 수가 커질 수 있습니다.
-- Segment 데이터는 S의 역행렬이 없어 Basic-GMML이 N/A(NaN)입니다.
-- Australian split 1의 WR-GMML은 여러 t의 교차검증 정확도가 같습니다. 컴퓨터의 반올림 차이에
-  따라 t와 정확도(83.17% 또는 82.21%)가 달라질 수 있습니다.
-- 들어 있는 MDS 그림은 이전 코드로 구한 `results/mds/`의 거리로 그린 것입니다. 지금의
-  `plot_synthetic_local_mds.m`은 실행할 때마다 거리를 처음부터 계산하므로 오래 걸리고, 그림이
-  조금 달라질 수 있습니다.
+## Notes on the results
 
-## 출처
+- The Local GMML accuracies in `synthetic_local_best.csv` and in the bar chart use the setting with the **highest test accuracy** in each split. Global GMML selects t using only the training data, so this comparison favors Local GMML. These values are best-case results and may overestimate the accuracy on unseen data. Mean accuracies for each fixed setting are in `synthetic_local_summary.csv`.
+- `FailureCount` is the number of pairs for which neither `bvp5c` nor `bvp4c` converged. For these pairs, the straight line segment is used instead, and its length is approximated with the learned metric at the two endpoints.
+- **The stored Local GMML tables were produced by an earlier version of the code**, which skipped the computation for distant points. The current code computes all pairs, so the accuracies and `FailureCount` may change when the experiment is run again.
+- The included MDS figures were drawn from the distances in `results/mds/`, which also come from the earlier version. The current `plot_synthetic_local_mds.m` computes all distances from scratch, so it takes a long time and the figures may differ slightly.
+- Basic-GMML is N/A (NaN) on Segment because S is singular.
+- On Split 1 of Australian, several values of t have the same cross-validation accuracy for WR-GMML. The selected t and the test accuracy (83.17% or 82.21%) may depend on rounding differences between computers.
 
-- GMML: Zadeh, Hosseini, Sra, "Geometric Mean Metric Learning", ICML 2016의 공개 코드
-- `functions/geodesic/`: Hauberg, Freifeld, Black, "A Geometric Take on Metric Learning",
-  NIPS 2012의 공개 코드 (GNU GPL v3 이상)
+## Sources
+
+- `fit_gmml.m`, `choose_t.m`, `knn_predict.m`, and `matrix_geodesic.m` are adapted from the [GMML code](https://github.com/PouriaZ/GMML) of P. Zadeh, R. Hosseini, and S. Sra, "Geometric Mean Metric Learning," ICML 2016.
+- `functions/geodesic/` is adapted from the code of S. Hauberg, O. Freifeld, and M. J. Black, "A Geometric Take on Metric Learning," NIPS 2012 (GNU GPL v3 or later). Only the parts needed for this thesis were kept, and the geodesic equation was corrected.
+- The benchmark datasets are from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/).
+
+## License
+
+This repository is distributed under the GNU General Public License v3.0. See `LICENSE`.
