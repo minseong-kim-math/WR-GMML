@@ -30,7 +30,7 @@ Open a script in MATLAB and press **Run (F5)**. The scripts find the project fol
 | | `Benchmark_Global/plot_benchmark_comparison.m` | Bar chart of the errors | `figures/Benchmark/benchmark_comparison.png` |
 | | `Benchmark_Global/plot_benchmark_pca.m` | PCA plots before and after the transformation (Split 1) | `figures/Benchmark/*_four_methods.png` |
 
-Scripts starting with `run_` run the experiments and save tables. Scripts starting with `plot_` save figures. The tables are already included, so the `plot_` scripts can be run on their own. Running a script again overwrites the files with the same names.
+Scripts starting with `run_` run the experiments and save tables. Scripts starting with `plot_` save figures. The tables are already included, so the `plot_` scripts can be run on their own. `plot_synthetic_local_mds.m` recomputes all pairwise geodesic distances, so it takes a long time. Running a script again overwrites the files with the same names.
 
 ## Folders
 
@@ -44,8 +44,6 @@ data/Synthetic/     Synthetic data (three splits each) and make_synthetic_data.m
 data/Benchmark/     Benchmark data (three splits each) and make_benchmark_splits.m
 results/tables/     Tables (CSV)
 results/figures/    Figures (PNG)
-results/mds/        Geodesic distances from an earlier version of the code
-                    (MAT; not used by the current code)
 ```
 
 The split files are already included. Running a `make_` script overwrites them.
@@ -93,9 +91,9 @@ Local GMML uses all combinations of K = 3, 5, 7, lambda = 0.5, 1, 2, 4, and init
 ## Notes on the results
 
 - The Local GMML accuracies in `synthetic_local_best.csv` and in the bar chart use the setting with the **highest test accuracy** in each split. Global GMML selects t using only the training data, so this comparison favors Local GMML. These values are best-case results and may overestimate the accuracy on unseen data. Mean accuracies for each fixed setting are in `synthetic_local_summary.csv`.
-- `FailureCount` is the number of pairs for which neither `bvp5c` nor `bvp4c` converged. For these pairs, the straight line segment is used instead, and its length is approximated with the learned metric at the two endpoints.
-- **The stored Local GMML tables were produced by an earlier version of the code**, which skipped the computation for distant points. The current code computes all pairs, so the accuracies and `FailureCount` may change when the experiment is run again.
-- The included MDS figures were drawn from the distances in `results/mds/`, which also come from the earlier version. The current `plot_synthetic_local_mds.m` computes all distances from scratch, so it takes a long time and the figures may differ slightly.
+- `FailureCount` is the number of pairs for which neither `bvp5c` nor `bvp4c` converged. For these pairs, the straight line segment is used instead, and its length is approximated with the learned metric at the two endpoints. This happened for 11,437 of the 1,935,360 training-test pairs (about 0.6%) over all 360 runs.
+- The stored Local GMML tables and MDS figures were produced by the current code, which computes the geodesic distance for every pair of points.
+- For each dataset, the MDS figure uses the split and setting with the highest test accuracy. Ties are broken by the smaller `FailureCount`, then by the smaller setting number. Before MDS is applied, each distance is replaced by the length of the shortest path through the other points if that path is shorter.
 - Basic-GMML is N/A (NaN) on Segment because S is singular.
 - On Split 1 of Australian, several values of t have the same cross-validation accuracy for WR-GMML. The selected t and the test accuracy (83.17% or 82.21%) may depend on rounding differences between computers.
 
