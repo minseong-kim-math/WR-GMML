@@ -23,6 +23,5 @@ for d = 1:length(data_names)
 end
 
 colors = lines(5);   % MATLAB Base colors, 5x3 matrix
-note = {'Bars show the mean error across three splits. Black lines span the minimum and maximum.'};
 draw_error_bars(accuracy, data_names, method_names, colors, ...
     fullfile(project_folder, 'results', 'figures', 'Benchmark', 'benchmark_comparison.png'));
